@@ -1,0 +1,224 @@
+<!doctype html>
+<!-- sso-build: brief-sha256=84d5b261c10b4b6b138e00f285d10930cd30b9148cbc7e883a7c4438ae87174a built=2026-12-03T16:49:00+01:00 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="sso-build" content="brief-sha256=84d5b261c10b4b6b138e00f285d10930cd30b9148cbc7e883a7c4438ae87174a built=2026-12-03T16:49:00+01:00">
+<title>Smooth-Scroll Operator · Scroll is the timeline</title>
+<link rel="icon" href="data:,"><!-- COORDINATOR FIX: no favicon file exists; without this the browser requests /favicon.ico and shoot records a 404 console error. -->
+<meta name="description" content="The operator, demonstrated on itself: six chapters, nine devices, one trace of the journey.">
+<link rel="stylesheet" href="../engine/smooth-scroll.css">
+<style>
+  :root {
+    --sc-canvas: #0a0806;
+    --sc-surface: #16110e;
+    --sc-ink: #f5ebdd;
+    --sc-ink-soft: #a2968a;
+    --sc-accent: #ff5a3d;
+    --sc-accent-ink: #15110f;
+    --sc-font-display: "Archivo", system-ui, sans-serif;
+    --sc-font-text: "Geist", system-ui, sans-serif;
+  }
+  body { margin: 0; }
+  .folio {
+    position: fixed; left: 1.25rem; top: 50%; transform: translateY(-50%);
+    z-index: 60; font-size: 0.75rem; letter-spacing: 0.08em;
+    color: var(--sc-ink-soft);
+  }
+  .folio a { color: inherit; text-decoration: none; display: block; padding: 0.3rem 0; }
+  .folio a[aria-current="true"] { color: var(--sc-accent); }
+  .sc-section { padding: 6rem 1.5rem; }
+  .sc-wrap { max-width: 62ch; margin: 0 auto; }
+  .chapter-label { font-size: 0.8rem; letter-spacing: 0.14em; color: var(--sc-ink-soft); }
+  .sc-display { font-family: var(--sc-font-display); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+  .sc-display--xl { font-size: clamp(2.6rem, 7vw, 5.5rem); }
+  .sc-display--lg { font-size: clamp(2rem, 4.5vw, 3.4rem); }
+  .sc-display--md { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+  .sc-body { line-height: 1.6; max-width: 62ch; }
+  .sc-copy--lead { max-width: 62ch; }
+  .sc-copy--trail { max-width: 62ch; margin-left: auto; text-align: left; }
+  /* COORDINATOR FIX (integration, 3 Dec 2026): the ch4 cue graded 3.95:1
+     worst-frame, THIN on body-size text (a strict failure), over the
+     brightest brass of the macro still, where the engine's corner scrim is
+     already at its thinnest. The ch4 scrim is denser and wider than the
+     engine default, and the small chapter label is full ink, not ink-soft,
+     so the whole cue block clears 4.5:1 at its worst frame. Scoped to ch4
+     only; no other act changes. */
+  #ch4 .sc-scrim--trail {
+    background: linear-gradient(to top left,
+      color-mix(in oklab, var(--sc-canvas) 97%, transparent) 0%,
+      color-mix(in oklab, var(--sc-canvas) 88%, transparent) 45%,
+      color-mix(in oklab, var(--sc-canvas) 55%, transparent) 70%,
+      transparent 88%);
+  }
+  #ch4 .chapter-label { color: var(--sc-ink); }
+  .hero-still { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.06 - var(--sc-p, 0) * 0.06)); }
+  .macro-still { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.12 - var(--sc-p, 0) * 0.12)); }
+  .layer-back { position: absolute; inset: 0; transform: translateY(calc((var(--sc-p, 0) - 0.5) * -60px)); }
+  .rail { display: flex; gap: 1.5rem; align-items: stretch; width: max-content; padding: 0 1.5rem; }
+  .rail .item { width: 22rem; flex: 0 0 auto; }
+  .rail img { width: 100%; height: auto; display: block; }
+  .rail__lead { width: 20rem; flex: 0 0 auto; }
+  .trace { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; z-index: 60; background: color-mix(in oklab, var(--sc-ink) 12%, transparent); }
+  .trace__fill { height: 100%; width: 100%; background: var(--sc-accent); transform-origin: left; transform: scaleX(0); }
+  .trace__marks { position: fixed; left: 0; right: 0; bottom: 3px; z-index: 60; display: flex; justify-content: space-between; padding: 0 1rem; font-size: 0.7rem; color: var(--sc-ink-soft); }
+  .trace__marks a { color: inherit; text-decoration: none; padding: 0.35rem 0.2rem; }
+  .trace__marks a[data-seen="true"] { color: var(--sc-accent); }
+  .count-line { font-size: clamp(2rem, 4.5vw, 3.4rem); font-family: var(--sc-font-display); }
+  .sc-nums { font-variant-numeric: tabular-nums; }
+  .close__inner { max-width: 62ch; margin: 0 auto; padding: 0 1.5rem; }
+  .close__inner a { color: var(--sc-accent); }
+  @media (max-width: 860px) {
+    .folio { display: none; }
+    .sc-display--xl { font-size: 2.4rem; }
+    .rail .item { width: 17rem; }
+    .sc-section { padding: 3.5rem 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-still, .macro-still, .layer-back { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<nav class="folio" aria-label="Chapters">
+  <a href="#ch1" data-chapter="1" aria-current="true">1 · Title</a>
+  <a href="#ch2" data-chapter="2">2 · The trap</a>
+  <a href="#ch3" data-chapter="3">3 · The turn</a>
+  <a href="#ch4" data-chapter="4">4 · The mechanism</a>
+  <a href="#ch5" data-chapter="5">5 · The shelf</a>
+  <a href="#ch6" data-chapter="6">6 · Colophon</a>
+</nav>
+
+<main id="top">
+
+  <!-- 1 · RECOGNITION: flow title page. Chaptered editorial hero: type on the ground, no media above the fold. -->
+  <section class="sc-section" id="ch1" data-sc-act="flow">
+    <div class="sc-wrap sc-stack" data-sc-in data-sc-stagger="70">
+      <p class="chapter-label">Chapter One · Smooth-Scroll Operator</p>
+      <h1 class="sc-display sc-display--xl">Scroll is the timeline.</h1>
+      <p class="sc-body">The wheel is a scrubber, the page is a film with real text on top, and each chapter behaves differently enough that you keep going to find out what the next one does.</p>
+      <p class="sc-body">Six chapters. Nine devices. One trace of the journey, drawn at the bottom edge as you go.</p>
+    </div>
+  </section>
+
+  <!-- 2 · TENSION: scrub, still-driven in v1 (no clip exists; see demo/BRIEF.md). Dwell 0.35, greet cue. -->
+  <section data-sc-act="scrub" id="ch2" data-sc-span="2.6" data-sc-dwell="0.35">
+    <div data-sc-stage>
+      <div class="layer-back" aria-hidden="true">
+        <img class="hero-still" src="assets/01-hero.webp" alt="" width="1920" height="1280">
+      </div>
+      <div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
+      <div class="sc-copy sc-copy--lead" data-sc-cue="0 0.78 0">
+        <p class="chapter-label">Chapter Two · The trap</p>
+        <h2 class="sc-display sc-display--xl" data-sc-kinetic="lines">Most scroll pages feel the same.</h2>
+        <p class="sc-body">One device, one skeleton, repeated. Four industries, one template, and nobody decided the shape.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · TURN: pin + reveal. The quiet act before the peak. -->
+  <section data-sc-act="pin" id="ch3" data-sc-span="2.4">
+    <div data-sc-stage>
+      <div data-sc-reveal="left" data-sc-reveal-at="0.18 0.62">
+        <p class="sc-body">Filmic one-shot. Chaptered editorial. Live surface. Continuous world. Typographic poster. Gallery. Split stage. Rhythmic cutlist.</p>
+      </div>
+      <div class="sc-copy sc-copy--lead" data-sc-cue="0.05 0.55">
+        <p class="chapter-label">Chapter Three · The turn</p>
+        <h2 class="sc-display sc-display--lg">The world is the look. The grammar is the page.</h2>
+      </div>
+      <p class="sc-body" data-sc-cue="0.5 0.92">Change the device and you change the look. Change the grammar and you change what the page is.</p>
+    </div>
+  </section>
+
+  <!-- 4 · SUBSTANCE: scrub macro, still-driven in v1. PEAK: largest span, dwell 0.4, count 0 to 9 (nine device families, a fact from the skill). -->
+  <section data-sc-act="scrub" id="ch4" data-sc-span="3.2" data-sc-dwell="0.4">
+    <div data-sc-stage>
+      <img class="macro-still" src="assets/04-macro.webp" alt="Extreme macro of a brass scroll wheel on a dark mechanical device" width="1920" height="1280">
+      <div class="sc-scrim sc-scrim--trail" aria-hidden="true"></div>
+      <div class="sc-copy sc-copy--trail" data-sc-cue="0.14 0.86">
+        <p class="chapter-label">Chapter Four · The mechanism</p>
+        <h2 class="sc-display sc-display--lg" data-sc-kinetic="lines">Nine devices. One hand on the wheel.</h2>
+        <p class="count-line"><span class="sc-nums" data-sc-count="0 9" data-sc-count-at="0.1 0.55">0</span> device families</p>
+        <p class="sc-body">Scrub, pin, pan, reveal, kinetic, parallax, count, flow, drift. Each one a different answer to what your hand does here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · RANGE: pan + tilt. Rail: lead + two image cards + one text card. Measure rail.scrollWidth - innerWidth by hand; a green run does not cover it. -->
+  <section data-sc-act="pan" id="ch5" data-sc-span="2.8">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0.06">
+        <div class="rail__lead sc-stack">
+          <p class="chapter-label">Chapter Five · The shelf</p>
+          <h2 class="sc-display sc-display--md">The set.</h2>
+          <p class="sc-body">Lateral travel reads as options. Walk the shelf.</p>
+        </div>
+        <article class="item"><div data-sc-tilt="6"><img src="assets/05-rail-a.webp" alt="A dark film frame strip on a black surface, one frame glowing warm amber" width="1920" height="1280"></div><h3>Scrub</h3><p>The wheel is a scrubber.</p></article>
+        <article class="item"><div data-sc-tilt="6"><img src="assets/05-rail-b.webp" alt="Layered sheets of glass standing upright on a black table" width="1920" height="1280"></div><h3>Pin</h3><p>The frame holds, the content advances.</p></article>
+        <article class="item"><h3>Reveal</h3><p>A wipe is a change of state. The rail ends on words, not a picture, because the shelf is a set of ideas before it is a set of frames.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · COMMITMENT: pin + spotlight. LAST element on the page. Hold cue, CTA as a line of running text, footer inside the stage. -->
+  <section id="ch6" data-sc-act="pin" data-sc-span="1.15">
+    <div data-sc-stage class="close" data-sc-spotlight>
+      <div class="close__inner">
+        <p class="chapter-label">Chapter Six · Colophon</p>
+        <h2 class="sc-display sc-display--lg" data-sc-cue="0.06" data-sc-kinetic="lines">Build one page that is not a template.</h2>
+        <p class="sc-body" data-sc-cue="0.06"><a href="../README.md">Read the skill, then build a page</a></p>
+      </div>
+      <footer class="foot"><p class="sc-body">Smooth-Scroll Operator, a Muse-native rebuild of scroll-craft by Nate Herk, MIT. Demo media generated with Muse tools; no clip exists in v1.</p></footer>
+    </div>
+  </section>
+
+</main>
+
+<div class="trace" aria-hidden="true"><div class="trace__fill" id="traceFill"></div></div>
+<nav class="trace__marks" aria-label="Journey trace">
+  <a href="#ch1" data-mark="1">1</a>
+  <a href="#ch2" data-mark="2">2</a>
+  <a href="#ch3" data-mark="3">3</a>
+  <a href="#ch4" data-mark="4">4</a>
+  <a href="#ch5" data-mark="5">5</a>
+  <a href="#ch6" data-mark="6">6</a>
+</nav>
+
+<script src="../engine/smooth-scroll.js"></script>
+<script>
+ScrollCraft.mount(document.body);
+(function () {
+  'use strict';
+  var fill = document.getElementById('traceFill');
+  var marks = document.querySelectorAll('.trace__marks a');
+  var folio = document.querySelectorAll('.folio a');
+  var chapters = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6'].map(function (id) {
+    return document.getElementById(id);
+  });
+  function update() {
+    var max = document.body.scrollHeight - innerHeight;
+    var p = max > 0 ? Math.max(0, Math.min(1, scrollY / max)) : 0;
+    fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    var current = 1;
+    chapters.forEach(function (el, i) {
+      if (el && el.getBoundingClientRect().top <= innerHeight * 0.5) current = i + 1;
+    });
+    marks.forEach(function (a) {
+      a.setAttribute('data-seen', String(+a.dataset.mark <= current));
+    });
+    folio.forEach(function (a) {
+      a.setAttribute('aria-current', String(+a.dataset.chapter === current));
+    });
+  }
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
