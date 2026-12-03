@@ -34,6 +34,6 @@ tool. Host-specific notes live in `adapters/`; the core file
 
 ## Status
 
-Nothing to install, nothing to verify. This fallback is how upstream
+Nothing to install, nothing to verify. This fallback is how the earlier version
 documents using the skill outside a plugin host, and it is the route any
 future host takes until it gets its own adapter file.

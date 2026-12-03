@@ -2,7 +2,7 @@
 
 Read this before planning a premium marketing site, alongside
 [hero-depth.md](hero-depth.md). On September 4, 2026, the rebuilt ten-site
-collection was approved and its process became part of the upstream skill. The
+collection was approved and its process became part of this skill. The
 first collection had been rejected as generic, flat, and poorly branded. The
 approval belongs to the rebuilt collection, not the original output.
 

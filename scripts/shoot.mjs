@@ -18,11 +18,11 @@
  * h264 decoder, so every scrub clip would silently fail to paint and the run
  * would "pass" against posters.
  *
- * Port of upstream scroll-craft scripts/shoot.mjs (657 lines, v0.3.1).
- * Fresh write from the spec; no upstream code was executed. Changes vs
- * upstream (all stated here, see CLI-PORT-NOTES.md):
+ * Smooth-Scroll Operator verification script, rewritten for this operator.
+ * Fresh write from the spec; no earlier code was executed. Changes vs
+ * the earlier version (all stated here, see CLI-PORT-NOTES.md):
  * - N3: default is 6 samples PER ACT (--per-act / --steps, default "6").
- *   The "--steps 12" in upstream's header comment was an example, not the
+ *   The "--steps 12" in the earlier version's header comment was an example, not the
  *   default.
  * - Env renames: SSO_CHROME (legacy SCROLLCRAFT_CHROME fallback),
  *   SSO_FFMPEG (legacy fallback) for the contact-sheet ffmpeg.

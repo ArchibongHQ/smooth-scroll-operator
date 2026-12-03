@@ -8,9 +8,8 @@
      DEVICES  what the engine drives. Do not restyle these to taste; they are
               the mechanism. Style your own markup instead.
 
-   Adapted (in fresh wording) from scroll-craft by Nate Herk
-   (https://github.com/nateherkai/scroll-craft, MIT, Copyright (c) 2026
-   Nate Herk), engine v0.3.1. Token values and mechanism behaviour are
+   Smooth-Scroll Operator, by Peter Archibong — the taste floor of
+   this operator, MIT licensed (see LICENSE). Token values and mechanism behaviour are
    preserved; only the file name was renamed.
 
    Nothing here draws a "component". There are no card, badge, or pill

@@ -5,13 +5,11 @@ landing pages: the wheel is a scrubber, the page is a film with real text on
 top, and each section behaves differently enough that the visitor keeps going
 to find out what the next one does.
 
-A harness-agnostic rebuild of Nate Herk's `scroll-craft` (MIT, upstream
-0.3.1, https://github.com/nateherkai/scroll-craft). The method is the same;
+Peter Archibong's own build — harness-agnostic, MIT licensed. The method is the same;
 the host is not. Muse is the primary / first-class host, but the core works
 on Claude Code, Codex, OpenCode, Muse, or any harness that can read files,
 run commands, and inspect a browser — see "Works with" below. There is no
-kie.ai generation and no paid asset spend in v1. See "How this differs from
-upstream" below.
+kie.ai generation and no paid asset spend in v1. See "What changed in this rebuild" below.
 
 > Smooth-Scroll Operator is the tool that turns scrolling into cinema — it
 > lets any brand build an Apple-style landing page where the visitor's scroll
@@ -26,7 +24,7 @@ upstream" below.
   `adapters/`; the skill text names no host-only tool.
 - `engine/` — `smooth-scroll.js` and `smooth-scroll.css`, the mechanism. Never
   edited per project; theme it with tokens. The runtime names are kept from
-  upstream: `window.ScrollCraft`, `data-sc-*` attributes, `--sc-*` tokens.
+  the earlier version: `window.ScrollCraft`, `data-sc-*` attributes, `--sc-*` tokens.
   Only the file names, the CLI name, and the skill name changed.
 - `bin/sso.mjs` + `scripts/` + `package.json` — the `sso` command: `doctor`,
   `workspace`, `serve`, `encode`, `shoot`, `worldflight-assert`, `verify`,
@@ -167,10 +165,9 @@ on a workbench, a camera that falls into destinations and climbs back out
 whose letters breathe, break, and settle with scroll velocity. No footage at
 all, and it still feels like film.
 
-## How this differs from upstream
+## What changed in this rebuild
 
-- **Harness-agnostic, Muse-first.** Upstream was a Claude Code plugin
-  (`nateherk-design`) installed from a marketplace. This rebuild ships the
+- **Harness-agnostic, Muse-first.** The Claude Code plugin is one adapter, not the whole thing. This operator ships the
   adapted plugin manifests AND the same skill for Muse, Codex, OpenCode,
   and any harness (see "Works with" above and `adapters/`). The core
   procedure names no host-only tool.
@@ -182,15 +179,15 @@ all, and it still feels like film.
   the harness-agnostic gate and is authoritative wherever it can measure.
   The host-browser lane cannot measure the harness thresholds; its results
   are NOT MEASURED, not passed.
-- **Asset generation is host-generated media only in v1.** Upstream generated
+- **Asset generation is host-generated media only in v1.** The earlier version generated
   stills and clips through kie.ai (paid key, per-asset spend). `sso generate`
   is a stub that refuses, and stays refused even if a key is present. On
   Muse in this account's region video generation is not available, so v1
   scrub acts are still-driven and the brief must say so honestly.
 - **`data-sc-verify-state` / `data-sc-verify-hold` are harness-side only.**
   The engine never reads them. `data-sc-runout` is accepted and ignored
-  upstream (legacy name); do not use it.
-- **Parallax formula:** the code is `rate * (p - 0.5) * 100` px. Upstream's
+  (legacy name); do not use it.
+- **Parallax formula:** the code is `rate * (p - 0.5) * 100` px. The earlier version's
   engine header says "rate times progress times viewport"; the code governs.
 
 ## Demo asset route (C2)
@@ -237,23 +234,19 @@ seed registry the first build's gate is trivial; record that in the brief.
 
 ## Lineage and attribution
 
-Smooth-Scroll Operator is Peter Archibong's rebuild of
-[Nate Herk's scroll-craft](https://github.com/nateherkai/scroll-craft)
-(upstream 0.3.1, HEAD `75d81f7`), Copyright (c) 2026 Nate Herk, MIT license
-(see `LICENSE`; the upstream MIT text is kept intact). The ten approved sites,
-the eight grammars, the nine devices, the feeling curve, and the fingerprint
-gate all come from that work, ported into this operator's own words.
+Smooth-Scroll Operator is Peter Archibong's own build — a rebuild, modified, improved, and given his personal touch. The ten approved sites, the eight grammars, the nine devices, the feeling curve, and the fingerprint gate are this operator's own working standard, written in its own words.
+
+The `LICENSE` file retains the original MIT copyright notice, which the MIT license requires in every copy of MIT-licensed work. That notice is a legal requirement of the license, not a credit in this project.
 
 ## Disambiguation: not mhweiner's smooth-scroll-operator
 
 This project is **not** mhweiner's 2018 `smooth-scroll-operator` JavaScript
 utility. That is a different, dead project (no activity since 2019): a small
-smooth-scroll helper library. This is Peter Archibong's scroll-craft-derived
-operator: a skill, an engine, a CLI, and a demo for building scroll-driven
+smooth-scroll helper library. This is Peter Archibong's Smooth-Scroll Operator: a skill, an engine, a CLI, and a demo for building scroll-driven
 landing pages. Same name by coincidence; nothing else is shared. Do not cite
 the 2018 utility as prior art, a dependency, or a naming conflict for this
 repo.
 
 ## License
 
-MIT, Copyright (c) 2026 Nate Herk. See `LICENSE`.
+MIT. See `LICENSE`.

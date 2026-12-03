@@ -4,13 +4,13 @@ Decided per REVIEW N8 / decision D5. The rule lives in code in
 `scripts/shoot.mjs` (`isLargeText()` + the THIN handling after the contrast
 findings); this file is the human-readable copy.
 
-## Contrast thresholds (unchanged from upstream)
+## Contrast thresholds (unchanged from the earlier version)
 
 - `< 3:1` = FAIL.
 - `3:1–4.5:1` = THIN.
 - All clear at `4.5:1` at their worst frame = pass.
 - Only cues at opacity ≥ 0.85 are graded; each line is graded at its worst
-  frame across the run. (Known upstream limitations, carried over: cues are
+  frame across the run. (Known earlier limitations, carried over: cues are
   keyed by text so two cues sharing a string collapse into one row; lines
   under 0.85 opacity are never graded; acts with no `[data-sc-cue]` are not
   graded at all.)

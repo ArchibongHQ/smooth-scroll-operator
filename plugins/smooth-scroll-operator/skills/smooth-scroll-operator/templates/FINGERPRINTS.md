@@ -64,9 +64,8 @@ because the space it occupies is still occupied.
 
 ## Worked example
 
-The upstream skill's author kept a registry of twelve builds across eight page
+An earlier registry kept twelve builds across eight page
 grammars. If you want to see what a filled-in table looks like, and which
-shapes tend to collide, read `EXAMPLES.md` in the upstream scroll-craft
-repository. Treat it as illustration only: those rows are somebody else's
+shapes tend to collide, read that worked example. Treat it as illustration only: those rows are somebody else's
 builds and they do **not** constrain yours. Do not conflate that twelve-row
 table with the ten approved sites in `references/approved-collection.md`.

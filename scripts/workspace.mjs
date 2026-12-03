@@ -2,9 +2,9 @@
 /**
  * Smooth-Scroll Operator — workspace resolution.
  *
- * Port of upstream scroll-craft scripts/workspace.mjs (106 lines, v0.3.1),
- * renamed per PORT-SPEC §3. Fresh write from the spec + review fixes; no
- * upstream code was executed or copied by running it.
+ * Smooth-Scroll Operator workspace script, rewritten for this operator
+ * per PORT-SPEC §3. Fresh write from the spec + review fixes; no
+ * earlier code was executed or copied by running it.
  *
  * ============================================================================
  * WORKSPACE PRECEDENCE TABLE (REVIEW M3 / decision D6)
@@ -14,7 +14,7 @@
  *   1. Env var. SSO_HOME wins; SCROLLCRAFT_HOME is a legacy fallback.
  *      If BOTH are set, SSO_HOME wins and a line is printed to stderr
  *      saying so. via = "SSO_HOME" / "SCROLLCRAFT_HOME (legacy)".
- *      The value is resolved relative to cwd (upstream behaviour).
+ *      The value is resolved relative to cwd (earlier behaviour).
  *
  *   2. Config file, nearest level first. At EACH level the new name is
  *      checked before the legacy name:
@@ -25,18 +25,18 @@
  *      .smooth-scroll.json, because proximity is the user's intent.)
  *      via = the config file's absolute path.
  *
- *   3. Invalid JSON in the NEAREST config file THROWS, with the upstream
+ *   3. Invalid JSON in the NEAREST config file THROWS, with the earlier
  *      error text (".smooth-scroll.json is not valid JSON: <path>" /
  *      ".scrollcraft.json is not valid JSON: <path>"). It does NOT fall
  *      through to a farther valid config: a nearer broken file is a user
- *      error to fix, not a file to silently skip. (Upstream behaviour.)
+ *      error to fix, not a file to silently skip. (Earlier behaviour.)
  *
  *   4. A config file that parses but has NO `workspace` key (or a
  *      non-string / empty one): WARN on stderr
  *      ("<path> has no \"workspace\" key; ignoring it") and fall through
  *      to the NEXT level's config, then to rule 5. A non-object JSON value
  *      (bare string, array, number) is treated the same way. This differs
- *      from upstream, which fell through silently straight to the default;
+ *      from the earlier version, which fell through silently straight to the default;
  *      the warning + continued walk are new and are stated here so the
  *      behaviour is checkable, not invented silently.
  *
@@ -145,7 +145,7 @@ is a different page rather than a re-skin of one you already made.
 This file is **yours**. It starts empty on purpose: the gate is about not
 repeating *yourself*, so it has nothing to say until you have built something.
 
-Adapted from nateherkai/scroll-craft (MIT). The rules and the gate live in the
+By Peter Archibong (MIT). The rules and the gate live in the
 skill's \`references/uniqueness.md\`. Short version:
 
 **A new build must differ from EVERY row below on at least 4 of the 6

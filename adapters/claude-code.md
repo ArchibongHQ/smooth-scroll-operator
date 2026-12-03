@@ -1,9 +1,9 @@
 # Claude Code adapter
 
-Upstream `scroll-craft` was a Claude Code plugin (`nateherk-design`)
-installed from a marketplace. This rebuild adapts both plugin manifests
+The Claude Code plugin is one adapter for this operator.
+This operator adapts both plugin manifests
 (review M6) and ships the skill inside the plugin directory, the way
-upstream did.
+the earlier version did.
 
 ## Install (marketplace plugin)
 

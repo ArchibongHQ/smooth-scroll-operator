@@ -13,7 +13,7 @@
  * the engine never loaded and shoot timed out on html.sc-ready. Run
  * `sso verify --root . --page demo/index.html` from the repo root.
  *
- * NEW in this port (no upstream equivalent). Steps, in order:
+ * NEW in this operator (no earlier equivalent). Steps, in order:
  *   1. Read the build fingerprint marker from <root>/index.html. The demo
  *      page MUST contain a build-fingerprint marker — an HTML comment
  *      `<!-- sso-build-fingerprint: <hash> -->` or a meta tag

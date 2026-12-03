@@ -2,7 +2,7 @@
 
 ## 1. The template trap
 
-Four upstream sites were built with this method: a protein coffee brand, a
+Four earlier sites were built with this method: a protein coffee brand, a
 personal brand, a landscape design-build firm, and an agent observability
 product. Four industries, four worlds, one light canvas and three dark. The
 owner looked at them side by side and said they felt like a template. He was
@@ -266,8 +266,7 @@ whatever `sso workspace` prints. It is per-user and it starts empty: the gate
 is about not repeating **yourself**, so your first build has nothing to clear
 and every build after it does.
 
-A worked twelve-row registry ships as `EXAMPLES.md` in the upstream scroll-craft
-repository. Read it to see what a filled table looks like and which shapes tend
+A worked twelve-row registry from earlier builds shows what a filled table looks like and which shapes tend
 to collide. It is illustration, not constraint: those are somebody else's
 builds and they do not gate yours. Do not conflate that twelve-row table with
 the ten approved sites in [approved-collection.md](approved-collection.md).

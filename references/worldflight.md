@@ -259,7 +259,7 @@ The mechanical assertions ship with the skill as the ported
 special rig: spacer height, fixed stage, nothing in document flow, lerp
 convergence and non-overshoot, seam monotonicity, the copy transform cap, and
 the reduced-motion contract. **The ported assert reads the real harness
-surface, `ScrollCraft.instances[0].clips`.** Upstream's assert read
+surface, `ScrollCraft.instances[0].clips`.** The earlier version's assert read
 `window.__sc.clips`, a hook the 0.3.1 engine never defines; the port rewrites
 the assert against `instances`, and does not invent a `__sc` hook. Run it
 against your own build before the contact sheet. It answers "does the mode

@@ -72,7 +72,7 @@ life**, not across its pinned travel, and this is the **default**. Both ends
 are clamped to scroll that actually exists. Cues keep using `p`, because cues
 belong to the pin. `data-sc-clip-map="travel"` restores the old pinned-travel
 mapping; there is almost no reason to reach for it, and reaching for it
-reintroduces the freeze. `data-sc-runout` is accepted and ignored upstream
+reintroduces the freeze. `data-sc-runout` is accepted and ignored
 (legacy name); do not use it.
 
 ### The playhead is lerped
@@ -259,7 +259,7 @@ travel it stops reading as depth and starts reading as a bug.
 **The rate is in hundreds of pixels, not viewport fractions.** The engine writes
 `rate * (p - 0.5) * 100` px, so the total travel across a whole act is
 `rate * 100` px regardless of screen height. Usable values are roughly 0.3 to
-1.5 for a layer inside a frame and 1 to 2 for a full-bleed bed. (Upstream's
+1.5 for a layer inside a frame and 1 to 2 for a full-bleed bed. (The earlier version's
 engine header says "rate times progress times viewport"; the code governs and
 the header is imprecise.) Negative moves up faster than the scroll, which
 pushes an element back. Three layers is plenty; five is a diorama. Never put

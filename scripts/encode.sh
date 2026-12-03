@@ -26,13 +26,13 @@
 # Audio is stripped: these clips are scrubbed, never played, and a muted track
 # is dead weight plus an autoplay-policy hazard.
 #
-# KNOWN GAP (upstream, documented, NOT fixed by this port): there is no
+# KNOWN GAP (earlier version, documented, NOT fixed by this operator): there is no
 # portrait mode in encode.sh. Portrait is a hand recipe in assets.md
 # (scale=720:-2, or crop=ih*9/16:ih,scale=720:-2 from a 16:9 source). Do not
 # silently add a portrait flag without a test.
 #
-# Port of upstream scroll-craft scripts/encode.sh (80 lines, v0.3.1). Fresh
-# write from the spec; no upstream code was executed. Env renames: SSO_FFMPEG
+# Smooth-Scroll Operator encode script, rewritten for this operator. Fresh
+# write from the spec; no earlier code was executed. Env renames: SSO_FFMPEG
 # (legacy SCROLLCRAFT_FFMPEG fallback), SSO_CRF (legacy SCROLLCRAFT_CRF
 # fallback). ffmpeg selection: FIRST candidate past 200 filters wins (N4 —
 # same rule as doctor.mjs; "richest wins" was a spec error).

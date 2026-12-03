@@ -11,29 +11,29 @@
  *   node serve.mjs --root builds/demo --port 4500 --lan   # real-phone test
  *   sso serve --root <dir> --port <n> [--lan]
  *
- * Port of upstream scroll-craft scripts/serve.mjs (74 lines, v0.3.1), with
+ * Smooth-Scroll Operator server script, rewritten for this operator, with
  * the M2 HARDENING applied (review decision D7). Fresh write from the spec;
- * no upstream code was executed.
+ * no earlier code was executed.
  *
- * M2 HARDENING (new in this port — NOT upstream behaviour, stated here so
+ * M2 HARDENING (new in this operator — NOT earlier behaviour, stated here so
  * the difference is checkable):
  *   1. EXCLUSION LIST: the server NEVER serves dotfiles (any path segment
  *      starting with "."), anything under a `.git/` directory, FINGERPRINTS.md,
  *      or `.env*` files — even when --root points at a project folder and
- *      even on 127.0.0.1. Those return 403. Upstream served everything
+ *      even on 127.0.0.1. Those return 403. The earlier version served everything
  *      under --root, including .env and .git/ history under --lan.
  *   2. SYMLINK ESCAPE: every resolved file is passed through realpath and
  *      re-checked against the realpath of the root. A symlink inside the
- *      root that points outside it returns 403. Upstream checked only the
+ *      root that points outside it returns 403. The earlier version checked only the
  *      unresolved joined path (issue #9 fix), which fs.createReadStream
  *      follows past.
  *   3. LISTEN ERROR HANDLER: .on("error") prints the port-conflict warning
- *      and exits 1 on EADDRINUSE. Upstream had no error handler: Node
+ *      and exits 1 on EADDRINUSE. The earlier version had no error handler: Node
  *      threw an unhandled 'error' event and crashed with a stack trace.
  *      PORT-SPEC §10's "exit 1 + port-conflict warning" was therefore
- *      invented behaviour upstream; this port ADDS it, and says so here.
+ *      invented behaviour in the earlier version; this operator ADDS it, and says so here.
  *
- * Preserved from upstream: 127.0.0.1 default, --lan binds 0.0.0.0 with the
+ * Preserved from the earlier version: 127.0.0.1 default, --lan binds 0.0.0.0 with the
  * exposure warning, Cache-Control: no-store, Accept-Ranges: bytes,
  * 400 on malformed escapes, 403 on traversal (separator-checked, issue #9),
  * directories serve index.html, 404 on missing files, same MIME map.
@@ -117,7 +117,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 
-// M2 hardening (3): NEW error handler. Upstream had none; EADDRINUSE crashed
+// M2 hardening (3): NEW error handler. The earlier version had none; EADDRINUSE crashed
 // Node with an unhandled 'error' event. This prints the port-conflict
 // warning (the §7.2 "wrong site on the port" trap: another server may already
 // hold this port and serve a DIFFERENT build) and exits 1.

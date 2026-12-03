@@ -9,7 +9,7 @@
  * NOT configured in Smooth-Scroll Operator v1. The v1 demo uses
  * Muse-generated images/video. To enable paid generation later, this needs
  * Peter's explicit approval, a key via the secure flow, and a re-run of
- * doctor --probe. Porting the upstream kie.mjs is a separate, separately
+ * doctor --probe. Porting the earlier kie.mjs is a separate, separately
  * approved change — it must not be smuggled in as part of v1.
  * (PORT-SPEC §6; REVIEW M5.)
  *

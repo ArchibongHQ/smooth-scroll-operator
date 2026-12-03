@@ -1,7 +1,7 @@
 # Assets
 
 How assets are made in v1, and how clips are encoded for scrubbing when a real
-clip exists. Upstream generated stills and clips through kie.ai (a paid key,
+clip exists. The earlier version generated stills and clips through kie.ai (a paid key,
 28 credits per still, 160 credits per 5-second clip at published rates, about
 520 credits for a modest six-act page). **None of that exists in v1.** There is
 no kie.ai key, account, or spend; `sso generate` is a stub that refuses, and it

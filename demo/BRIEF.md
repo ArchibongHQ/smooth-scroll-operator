@@ -119,7 +119,7 @@ where the gate starts biting. The demo's row, for appending after delivery:
 | `sso-demo` | Chaptered editorial | Folio in the margin, chapter number + title, updating | Title page, type on the ground, no media above the fold | `flow > scrub > pin > scrub > pan > pin`, 6 acts, 12.15vh | Colophon plate, CTA as a line of running text, hold cue | Journey trace rail with stamped chapter markers | Low-key cinematic | — |
 
 Act count and total length (6 acts, 12.15vh) deliberately avoid the 6-to-7 acts
-at 13.6-13.8vh band that all four prior upstream builds hit.
+at 13.6-13.8vh band that all four prior builds in this series hit.
 
 ## Device assignment
 

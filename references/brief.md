@@ -1,9 +1,9 @@
 # Brief
 
 Read this at the interview step, before generating anything, and again when
-checking that the brief is complete. Upstream spreads this across SKILL.md
+checking that the brief is complete. The earlier version spreads this across SKILL.md
 Step 0 plus `feel.md` and `uniqueness.md`; this file gathers it in one place
-for the host. It is the only brief reference: there is no upstream `brief.md`.
+for the host. It is the only brief reference: there is no earlier `brief.md`.
 
 ## The eight interview questions
 

@@ -7,9 +7,9 @@
  *   node scripts/doctor.mjs --probe    REFUSED in v1 (see below)
  *   sso doctor [--probe]
  *
- * Port of upstream scroll-craft scripts/doctor.mjs (179 lines, v0.3.1),
- * renamed per PORT-SPEC §2 with the review fixes applied. Fresh write from
- * the spec; no upstream code was executed.
+ * Smooth-Scroll Operator preflight script, rewritten for this operator
+ * per PORT-SPEC §2 with the review fixes applied. Fresh write from
+ * the spec; no earlier code was executed.
  *
  * REVIEW FIXES APPLIED (see CLI-PORT-NOTES.md for file:line evidence):
  * - N4: ffmpeg selection is FIRST candidate past 200 filters wins — the
@@ -22,7 +22,7 @@
  *   The dead literal path ~/.cache/ms-playwright/chrome-linux64/chrome is
  *   DROPPED — it does not exist on this VM.
  * - M5: there is NO KIE key row and NO .env reading anywhere in this file.
- *   Upstream doctor.mjs walked up 8 levels reading .env contents for
+ *   The earlier doctor.mjs walked up 8 levels reading .env contents for
  *   KIE_AI_API_KEY; the port does not. The KIE row is replaced by a media
  *   row: "Muse-generated images/video (v1 route) — no key, no spend".
  * - --probe REFUSES plainly (exit 2, no network call, no balance read):
@@ -61,7 +61,7 @@ add("required", "node", major >= 18, `v${process.versions.node}`,
 
 // -------------------------------------------------------------- ffmpeg ----
 // N4: FIRST candidate past 200 filters wins (loop breaks). This is the
-// upstream code's actual behaviour; "richest wins" was a spec error.
+// earlier code's actual behaviour; "richest wins" was a spec error.
 function globWinGet() {
   const home = process.env.USERPROFILE || process.env.HOME || "";
   const base = path.join(home, "AppData/Local/Microsoft/WinGet/Packages");
@@ -169,7 +169,7 @@ add("verify", "Chrome", Boolean(chrome), chrome || "not found",
   "Install Chrome, or set SSO_CHROME to an executable.");
 
 // --------------------------------------------------------------- media ----
-// M5 / PORT-SPEC §6: the upstream KIE_AI_API_KEY row is REPLACED, not ported.
+// M5 / PORT-SPEC §6: the earlier KIE_AI_API_KEY row is REPLACED, not ported.
 // No key is read, no .env is read, no network is attempted. v1 assets are
 // Muse-generated images/video: no key, no spend.
 add("optional", "media (v1 route)", true,

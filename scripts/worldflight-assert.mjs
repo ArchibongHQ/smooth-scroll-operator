@@ -6,14 +6,14 @@
  *   node scripts/worldflight-assert.mjs --url http://localhost:4520
  *   sso worldflight-assert --url <u>
  *
- * Port of upstream scroll-craft scripts/worldflight-assert.mjs (275 lines,
- * v0.3.1). Fresh write from the spec; no upstream code was executed.
+ * Smooth-Scroll Operator worldflight script, rewritten for this operator.
+ * Fresh write from the spec; no earlier code was executed.
  *
- * C1 FIX (the load-bearing fix — REVIEW C1 / decision D1): the upstream
- * lerp trace read `window.__sc.clips`, a hook the 0.3.1 engine NEVER defines
- * (the only occurrence of `__sc` in the whole upstream repo is that one
+ * C1 FIX (the load-bearing fix — REVIEW C1 / decision D1): the earlier
+ * lerp trace read `window.__sc.clips`, a hook the engine NEVER defines
+ * (the only occurrence of `__sc` in the whole earlier repo is that one
  * read; the engine publishes the same data at
- * `ScrollCraft.instances[0].clips`). The upstream assert therefore died
+ * `ScrollCraft.instances[0].clips`). The earlier assert therefore died
  * with an unhandled rejection before assertions 6–24 ever ran. This port
  * REWRITES the trace to read `ScrollCraft.instances[0].clips` — the real,
  * harness-used surface (shoot.mjs already reads it this way). It does NOT
@@ -27,12 +27,12 @@
  * that sets a custom lerp is graded against its own setting; the assertion
  * is named "lerp rate matches the configured lerp" and prints both values.
  *
- * Other changes vs upstream (stated, not silent):
+ * Other changes vs the earlier version (stated, not silent):
  * - Env rename: SSO_CHROME (legacy SCROLLCRAFT_CHROME fallback); N5 glob
  *   ~/.cache/ms-playwright/chromium-<ver>/chrome-linux64/chrome (newest first);
  *   the dead literal chrome-linux64 path is dropped.
  * - Missing playwright-core or missing Chrome now exit 1 with a plain
- *   message (upstream crashed with an uncaught require / launch error).
+ *   message (the earlier version crashed with an uncaught require / launch error).
  *
  * 24 assertions execute per run (the five lerp assertions exist in both
  * the trace-present and trace-missing branches, so the file has 29 textual
@@ -165,7 +165,7 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: true }
 
   // ---- lerp convergence, inside one leg ----------------------------------
   // C1: reads ScrollCraft.instances[0].clips (the real surface), NOT
-  // window.__sc.clips (which never existed upstream). If the surface is
+  // window.__sc.clips (which never existed in the earlier version). If the surface is
   // absent, the trace reports { missing: true } and the five assertions
   // below FAIL with that note instead of crashing the run.
   const seg0 = geom.weights[0];

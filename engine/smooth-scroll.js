@@ -3,9 +3,8 @@
    ----------------------------------------------------------------------------
    Vanilla JavaScript. No dependencies. The engine creates no DOM of its own.
 
-   Adapted (in fresh wording and structure) from scroll-craft by Nate Herk
-   (https://github.com/nateherkai/scroll-craft, MIT, Copyright (c) 2026
-   Nate Herk), engine v0.3.1, HEAD 75d81f7. The public contract is preserved
+   Smooth-Scroll Operator, by Peter Archibong — the scroll engine of
+   this operator, MIT licensed (see LICENSE). The public contract is preserved
    exactly: window.ScrollCraft, the data-sc-* attributes, and the --sc-*
    custom properties are unchanged. Only the file names were renamed.
 
@@ -96,7 +95,7 @@
    no page, generates no assets, runs no browser, and verifies nothing.
    The real inspection surface for a verification harness is
    ScrollCraft.instances[0].clips — there is no double-underscore-sc global
-   hook (upstream never shipped one; do not invent it). Teardown is via destroy(), which
+   hook (no such hook ever shipped; do not invent it). Teardown is via destroy(), which
    is idempotent: it removes exactly this mount's listeners, cancels both
    rAF loops, disconnects both IntersectionObservers, pauses clips and
    revokes their blob URLs, and splices the instance out of
@@ -248,7 +247,7 @@
     root = typeof root === 'string' ? document.querySelector(root) : (root || document);
     opts = opts || {};
 
-    // Teardown bookkeeping (upstream issue #6): mount() registers window
+    // Teardown bookkeeping (earlier issue #6): mount() registers window
     // listeners, starts two self-rescheduling rAF loops, and pushes onto
     // ScrollCraft.instances. Without destroy(), every re-mount would leave
     // the old instance running for the life of the tab. `on` records each

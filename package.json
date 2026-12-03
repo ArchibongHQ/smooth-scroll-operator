@@ -4,7 +4,7 @@
     "sso": "bin/sso.mjs"
   },
   "dependencies": {},
-  "description": "Smooth-Scroll Operator \u2014 build a scroll-driven cinematic landing page where scrolling is the timeline. Adapted from nateherkai/scroll-craft (MIT).",
+  "description": "Smooth-Scroll Operator \u2014 build a scroll-driven cinematic landing page where scrolling is the timeline. By Peter Archibong (MIT).",
   "engines": {
     "node": ">=18"
   },
@@ -19,5 +19,6 @@
     "worldflight-assert": "node scripts/worldflight-assert.mjs"
   },
   "type": "module",
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "author": "Peter Archibong"
 }

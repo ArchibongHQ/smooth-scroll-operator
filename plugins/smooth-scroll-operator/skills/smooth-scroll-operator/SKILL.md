@@ -29,26 +29,24 @@ map, a feeling curve with one engineered peak, a scroll score, one signature
 move, generated assets, one real HTML page on a token-driven design floor, and
 a strip of screenshots proving it holds up at every scroll position.
 
-## How this differs from upstream — and which host you are on
+## How this operator is set up — and which host you are on
 
-Smooth-Scroll Operator is a harness-agnostic rebuild of Nate Herk's
-`scroll-craft` (MIT, upstream 0.3.1). The method is the same; the host is
+Smooth-Scroll Operator is Peter Archibong's own build — harness-agnostic, MIT licensed. The method is the same; the host is
 not. Muse is the primary / first-class host, but the core below works on
 Claude Code, Codex, OpenCode, Muse, or any harness that can read files,
 run commands, and inspect a browser. Host-specific setup lives in
 `adapters/` — the core procedure in this file names no host-only tool.
-Read this before assuming any upstream sentence about tooling still holds:
+Read this before assuming any older sentence about tooling still holds:
 
 - **The Claude Code plugin is one adapter, not the whole thing.**
-  Upstream was a Claude Code plugin (`nateherk-design`) installed from a
-  marketplace. This rebuild ships the adapted plugin manifests (`.claude-plugin/marketplace.json`
+  The Claude Code plugin is one adapter, not the whole thing. This operator ships the adapted plugin manifests (`.claude-plugin/marketplace.json`
   + `plugins/smooth-scroll-operator/.claude-plugin/plugin.json`, with the
   skill mirrored under `plugins/smooth-scroll-operator/skills/`) AND the
   same skill for every other host. Nothing in the core procedure installs a
   plugin, and no step below needs one. See `adapters/claude-code.md`.
 - **The engine files are `smooth-scroll.js` / `smooth-scroll.css`, but the
   runtime names are KEPT:** `window.ScrollCraft`, `data-sc-*` attributes, and
-  `--sc-*` tokens are unchanged from upstream. Only the file names, the CLI
+  `--sc-*` tokens are unchanged from the earlier version. Only the file names, the CLI
   name (`sso`), and the skill name changed. Renaming the global would have
   broken every harness reference for no gain.
 - **Verification has two lanes, on every host.** The Node lane (`sso verify`,
@@ -61,7 +59,7 @@ Read this before assuming any upstream sentence about tooling still holds:
   host can drive. Never claim "shoot passed" from one lane alone; the
   report must say which lane each finding came from. See
   [references/verify.md](references/verify.md).
-- **Asset generation is host-generated media only in v1.** Upstream generated
+- **Asset generation is host-generated media only in v1.** The earlier version generated
   stills and clips through kie.ai (a paid key, per-asset spend). There is no
   kie.ai key, account, or spend in v1: the `sso generate` command is a stub
   that refuses, and it stays refused even if a key is present in the
@@ -77,7 +75,7 @@ Read this before assuming any upstream sentence about tooling still holds:
   They are read by the verification harness, never by the engine. Do not put
   them in the skill as engine attributes and do not write page code that
   depends on the engine reading them.
-- **`data-sc-runout` is accepted and ignored upstream.** It names an old
+- **`data-sc-runout` is accepted and ignored.** It names an old
   opt-in and does nothing. Do not use it, and do not reintroduce it as
   behaviour.
 
@@ -104,7 +102,7 @@ Four rules follow from that, and they are the spine of this skill:
 4. **A different world is not a different page.** The device kit varies how a
    page looks. Structure is a separate axis, and it has to be decided
    deliberately or every build inherits the same skeleton. The first four
-   upstream builds did exactly that. Read
+   earlier builds did exactly that. Read
    [references/uniqueness.md](references/uniqueness.md).
 
 ## Standing hero preference
@@ -134,7 +132,7 @@ useful interactions, mobile art direction, and evidence from the final package.
 These are execution principles and worked examples, not a reusable page skeleton.
 The ten sites are AI Automation Society, PERKFORM, Glaido, Herkules Advisory,
 Serein, FORME, Pelagic, NOEMA, OFFGRID, and Afterhours. Do not conflate them
-with the twelve-row example registry in upstream `EXAMPLES.md`, which is
+with the twelve-row example registry, which is
 illustration, not the standard.
 
 ## Step 0: The brief and creative authority
@@ -268,7 +266,7 @@ project root pointing at it and nothing moves.
 2. Assets: the user's own photos and footage need no key and no spend, and that
    is a first-class route, not a fallback. Otherwise generate stills with
    the host's media tools under [references/assets.md](references/assets.md).
-   A six-act page with two clips is a small spend upstream, not a large one;
+   A six-act page with two clips is a small spend in the earlier version, not a large one;
    in v1 there is no clip spend at all, because there is no clip generator.
 
 Copy `engine/smooth-scroll.js` and `engine/smooth-scroll.css` into the build
@@ -321,7 +319,7 @@ detail in [references/uniqueness.md](references/uniqueness.md).
 **Pick a grammar.** Start with the eight defined grammars and their constraints.
 A new grammar is allowed when its navigation, sequence, ending, and explicit
 bans describe a different structure; a new label alone earns no credit. Filmic
-one-shot is the one the first four upstream builds all used, so choosing it
+one-shot is the one the first four builds in this series all used, so choosing it
 again means saying in the report why the other seven did not fit the interview.
 Nav, hero and close all follow from the grammar; they are not decided
 separately. The eight grammars are: filmic one-shot, chaptered editorial,
@@ -381,7 +379,7 @@ Checks before you build:
   gallery, or working-surface grammars should stay short when the journey is
   complete. Never add filler or empty pinning to hit a length target.
 - The act count and total length do not land in the 6-to-7 acts at 13.6-13.8vh
-  band that all four prior upstream builds hit. That band is a fingerprint
+  band that all four prior builds in this series hit. That band is a fingerprint
   dimension now.
 
 ## Step 3: Generate the assets

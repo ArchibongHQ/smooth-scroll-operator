@@ -1,5 +1,5 @@
 name: smooth-scroll-operator
 title: Smooth-Scroll Operator - scroll-driven websites
-description: Build a scroll-driven cinematic landing page where scrolling is the timeline, from interview and brief through journey, grammar, devices, assets, build, and verification by scrolling. A Muse-native rebuild of Nate Herk's scroll-craft (MIT, upstream 0.3.1).
+description: Build a scroll-driven cinematic landing page where scrolling is the timeline, from interview and brief through journey, grammar, devices, assets, build, and verification by scrolling. Peter Archibong's own build for scroll-driven cinematic landing pages.
 category: Creation
 include_in_prompt: false

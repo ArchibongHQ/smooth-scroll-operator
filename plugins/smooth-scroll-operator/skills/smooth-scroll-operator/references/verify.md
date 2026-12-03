@@ -216,7 +216,7 @@ first-class target, not a check at the end.
 ### The phone is a different machine
 
 Headless Chrome on the build box cannot reproduce an iPhone's video decoder,
-its autoplay policy, Low Power Mode, or touch scrolling. On one upstream build
+its autoplay policy, Low Power Mode, or touch scrolling. On one earlier build
 every probe reported the hero clip scrubbing perfectly for **four consecutive
 rounds while the real phone showed a frozen frame**. A green harness run says
 the page is correct where the harness runs. It says nothing about iOS video.
@@ -280,7 +280,7 @@ differently when you have forgotten what it is supposed to do.
 
 ## Failures worth knowing about
 
-Each of these shipped once during the upstream skill's own build, and each
+Each of these shipped once during the earlier version's own build, and each
 looked fine until it was measured.
 
 | Symptom | Cause |
