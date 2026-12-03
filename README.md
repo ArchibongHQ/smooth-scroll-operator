@@ -13,6 +13,11 @@ run commands, and inspect a browser — see "Works with" below. There is no
 kie.ai generation and no paid asset spend in v1. See "How this differs from
 upstream" below.
 
+> Smooth-Scroll Operator is the tool that turns scrolling into cinema — it
+> lets any brand build an Apple-style landing page where the visitor's scroll
+> scrubs film, moves sections, and drives the story, without a video team or
+> a custom engine.
+
 ## What is in this repo
 
 - `SKILL.md` + `skill.yaml` + `references/` (13 files) + `templates/` — the
@@ -110,6 +115,57 @@ was not. The host-browser `/qa` lane is screenshots and reading by eye; it
 cannot measure playhead settle, cue opacity, or composited contrast, so never
 claim "shoot passed" from one lane alone. Every finding must say which lane it
 came from.
+
+## Use cases
+
+**Product launches.** The page *is* the launch. A drink can travels through
+coffee splash and beans while the visitor picks a flavour (PERKFORM); an amber
+bottle sits among botanical planes while the visitor composes a scent (NOEMA);
+voice hardware resolves into an order as you scroll (Glaido). The scroll
+carries the product; the CTA is the end of the film, not a button bolted on.
+
+**Service and advisory brands.** The brand mark settles into its own
+architecture while a service ledger and a downloadable decision brief travel
+with the visitor (Herkules Advisory). Authority built by the page doing the
+work, not by saying it does.
+
+**Communities and membership.** A real community window opens as you scroll,
+with a learning route and genuine membership paths (AI Automation Society).
+Proof before the ask.
+
+**Hospitality, travel, and places.** An alpine landscape becomes the view
+through a room window, and a day planner carries the visitor's choices into
+actual correspondence (Serein). A grounded bicycle moves against distant
+terrain, and the ride ends in a dossier the visitor can export (OFFGRID).
+
+**Product configurators and catalogues.** A modelled lamp responds to light
+while the visitor opens an object-index drawer and a dimmer (FORME). A
+translucent specimen approaches and passes the viewer, depth presets updating
+a sourced model, the visitor's notebook as the ending (Pelagic).
+
+**Invitations and events.** Curtains open behind a reflective record, audio
+controls stay in sync, and the guest-list form is part of the invitation
+itself (Afterhours).
+
+**Editorial and long-form storytelling.** Chaptered editorial — the demo page
+itself: six chapters, one feeling curve, one peak, a journey trace that stamps
+each chapter as you pass it. Built for stories that need to be felt in order.
+
+**Food and drink brands.** The skill's home ground alongside product and
+service brands: flavour, texture, and ritual as the material of the page, not
+decoration on top of it.
+
+**Portfolios and personal brands.** For anyone whose work should feel like an
+experience rather than a document — a site where the visitor remembers the
+scroll, not just the headline.
+
+**Continuous worlds.** One unbroken world instead of sections: a handmade globe
+on a workbench, a camera that falls into destinations and climbs back out
+(worldflight mode). For brands with a world to show, not a list to make.
+
+**Typographic posters.** Type as the imagery — a single word at poster scale
+whose letters breathe, break, and settle with scroll velocity. No footage at
+all, and it still feels like film.
 
 ## How this differs from upstream
 
