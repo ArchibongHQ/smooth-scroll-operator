@@ -185,8 +185,8 @@ all, and it still feels like film.
   Muse in this account's region video generation is not available, so v1
   scrub acts are still-driven and the brief must say so honestly.
 - **`data-sc-verify-state` / `data-sc-verify-hold` are harness-side only.**
-  The engine never reads them. `data-sc-runout` is accepted and ignored
-  (legacy name); do not use it.
+  The engine never reads them. `data-sc-runout` is an unrecognized legacy
+  name; ignored. Do not use it.
 - **Parallax formula:** the code is `rate * (p - 0.5) * 100` px. The earlier version's
   engine header says "rate times progress times viewport"; the code governs.
 

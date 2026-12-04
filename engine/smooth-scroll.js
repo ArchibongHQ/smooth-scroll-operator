@@ -870,7 +870,7 @@
       if (scDead) return;
       if (needsLayout) layout();
       y = global.scrollY || global.pageYOffset || 0;
-      var maxY = Math.max(document.body.scrollHeight - vh, 0);
+      var maxY = Math.max((document.body || document.documentElement).scrollHeight - vh, 0);
 
       for (var i = 0; i < acts.length; i++) {
         var a = acts[i];
@@ -1004,7 +1004,7 @@
 
       /* Progress bar: a single element scaling with whole-page scroll. */
       if (progressEl) {
-        progressEl.style.transform = 'scaleX(' + clamp01(y / Math.max(document.body.scrollHeight - vh, 1)).toFixed(4) + ')';
+        progressEl.style.transform = 'scaleX(' + clamp01(y / Math.max((document.body || document.documentElement).scrollHeight - vh, 1)).toFixed(4) + ')';
       }
 
       /* Drift: the page ground interpolates toward the first act that is

@@ -259,7 +259,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
    engine writes opacity inline from then on. Never put pointer-events
    here: the engine hands it back only while a cue is more than half
    visible, and a stylesheet rule would win over its empty inline value. */
-[data-sc-cue] { opacity: 0; }
+.sc-ready [data-sc-cue] { opacity: 0; }
 
 /* --- Kinetic: split-text masks --------------------------------------------- */
 /* The mask holds the space; the inner span carries the rise. Line masks
@@ -281,7 +281,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
 
 /* --- Flow reveals: fire once, never re-hide -------------------------------- */
 
-[data-sc-in] {
+.sc-ready [data-sc-in] {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 620ms ease, transform 620ms ease;
@@ -344,7 +344,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   z-index: var(--sc-z-copy);
 }
 
-[data-sc-copy] { opacity: 0; }
+.sc-ready [data-sc-copy] { opacity: 0; }
 
 /* --- Spotlight: a radial light that follows the pointer --------------------- */
 /* The engine publishes --sc-mx / --sc-my (0..1); this file renders them.

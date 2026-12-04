@@ -13,10 +13,10 @@ Smooth-Scroll-specific rules.
 ## Status (4 Dec 2026 — read this first)
 - The integrated repo tree lives in staging at
   `~/workspace/scratch/smooth-scroll-operator/build/smooth-scroll-operator/`
-  (60 files, 12,155 lines, zero binaries). `~/workspace/smooth-scroll-operator/`
+  (61 files, 12,344 lines, zero binaries). `~/workspace/smooth-scroll-operator/`
   holds only a copy of `adapters/claude-code.md` — it is not the repo root.
 - [VERIFY] Live GitHub state verified via the GitHub CLI before this push:
-  `main` head was `ab4f07e1` (de-Jarvis scrub, 4 Dec 2026). The push record
+  `main` head was `ab4f07e1` (de-attribution scrub, 4 Dec 2026). The push record
   is append-only history — each push gains its entry in
   `build/smooth-scroll-operator.muse-github-snapshot-sync.json` when it
   succeeds. Do not back-edit an old entry to claim a file shipped earlier.
@@ -150,7 +150,7 @@ node --check engine/smooth-scroll.js     # syntax check (also for bin/sso.mjs)
 - Open the forbidden sources listed above, or the upstream clone, during a
   clean-room build.
 - Carry the origin author's or project's name into prose, headers, manifests,
-  or the demo (LICENSE exception only, as above).
+  or the demo.
 - Rename `window.ScrollCraft`, `data-sc-*`, or `--sc-*`; invent
   `window.__sc`; hand-edit the plugin mirror; run flagged install scripts.
 - Store generated demo media in the repo, or spend money on assets without
