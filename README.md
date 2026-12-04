@@ -236,7 +236,7 @@ seed registry the first build's gate is trivial; record that in the brief.
 
 Smooth-Scroll Operator is Peter Archibong's own build — a rebuild, modified, improved, and given his personal touch. The ten approved sites, the eight grammars, the nine devices, the feeling curve, and the fingerprint gate are this operator's own working standard, written in its own words.
 
-The `LICENSE` file retains the original MIT copyright notice, which the MIT license requires in every copy of MIT-licensed work. That notice is a legal requirement of the license, not a credit in this project.
+The engine (`engine/smooth-scroll.js` and `engine/smooth-scroll.css`) was rewritten from scratch on 4 December 2026, clean-room from the behaviour spec and the test suite alone — no ported code remains. The `LICENSE` file is issued under Peter Archibong.
 
 ## Disambiguation: not mhweiner's smooth-scroll-operator
 
