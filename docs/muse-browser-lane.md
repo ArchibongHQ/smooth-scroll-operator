@@ -5,15 +5,15 @@ one (screenshots + reading by eye in whatever browser the host can
 drive); the Node lane (`sso shoot` / `sso verify`, Playwright + Chrome
 for Testing) is the harness-agnostic gate and is canonical for all hosts.
 
-Status: **PARTIALLY PROVEN at Jarvis QA, 3 Dec 2026 ~18:20 WAT.** The Node lane is authoritative for
+Status: **PARTIALLY PROVEN in coding-agent QA, 3 Dec 2026 ~18:20 WAT.** The Node lane is authoritative for
 everything below. No "shoot passed" claim may rest on the Muse lane alone.
-Jarvis proves this table at QA by running the same checks through the
+A coding agent proves this table at QA by running the same checks through the
 Muse browser and recording PASS / FAIL / NOT AVAILABLE per row.
 
-QA result 3 Dec 2026 ~18:20 WAT (Jarvis, main thread): no live Muse-browser
+QA result 3 Dec 2026 ~18:20 WAT (coding agent, main thread): no live Muse-browser
 pass was possible on the staged demo — the Muse browser runs in the cloud
 and cannot reach a localhost server on this VM, and the staged demo has no
-public URL. The closest Muse-lane evidence is Jarvis's direct read of the
+public URL. The closest Muse-lane evidence is the coding agent's direct read of the
 Node lane's captured frames (mobile-strict6 00.png hero and 27.png ch4:
 type legible, journey trace advancing, count visible) — a human feel-check
 read of screenshots, which is what this lane's cold feel-check is. Rows
@@ -31,7 +31,7 @@ can be proven row by row instead of asserted wholesale.
 | # | Primitive (Node lane) | What the Muse browser must provide | Status |
 |---|---|---|---|
 | R1 | `page.evaluate` — arbitrary JS in the page: scroll positions, `getComputedStyle` (opacity, transform, clip-path, color, font-size), `getBoundingClientRect`, CSS vars (`--sc-p`, `--sc-seg`, `--sc-segp`, `--sc-canvas`) | Run JS in the page and return values (or an equivalent read path) | NOT AVAILABLE (QA 3 Dec 2026: the Muse browser planner takes screenshots and navigates; it does not return arbitrary JS values) |
-| R2 | `page.screenshot` (PNG, deviceScaleFactor 2) at a chosen scroll offset | Capture a screenshot of the current viewport at a chosen scroll position | AVAILABLE in principle — NOT ATTEMPTED live (QA 3 Dec 2026: no public URL for the staged demo; cloud browser cannot reach VM localhost). Jarvis read the Node lane's captured frames by eye instead: mobile 00.png and 27.png render correctly |
+| R2 | `page.screenshot` (PNG, deviceScaleFactor 2) at a chosen scroll offset | Capture a screenshot of the current viewport at a chosen scroll position | AVAILABLE in principle — NOT ATTEMPTED live (QA 3 Dec 2026: no public URL for the staged demo; cloud browser cannot reach VM localhost). The coding agent read the Node lane's captured frames by eye instead: mobile 00.png and 27.png render correctly |
 | R3 | Instant scroll to an exact `y` (`scrollTo({top, behavior:"instant"})`) then a 180 ms settle | Scroll to an exact offset and hold it | AVAILABLE in principle — NOT ATTEMPTED live (same localhost reason as R2) |
 | R4 | `html.sc-ready` visible within 15 s (`waitForSelector`) — engine mounted | Observe a DOM state / class appearing after load | AVAILABLE in principle — NOT ATTEMPTED live (same localhost reason as R2) |
 | R5 | Console errors + page errors + failed requests (404s) during the run | Read console / network failures for the page | NOT AVAILABLE (QA 3 Dec 2026: no console or network read path in the Muse browser) |
@@ -39,7 +39,7 @@ can be proven row by row instead of asserted wholesale.
 | R7 | Video state: `currentTime`, `duration`, `readyState`, `sc-has-clip` class, frozen-clip detection (same time over consecutive samples) | Read video element state per frame | NOT AVAILABLE — and N/A in v1: no clip exists, both scrub acts are still-driven |
 | R8 | Lerp trace: `ScrollCraft.instances[0].clips` (`el, cur, target, lerp, ready`) sampled while scrolling, plus leg opacities and painted-frame flags (worldflight-assert, 24 assertions) | Read engine internals from the page and sample them over time | NOT AVAILABLE (QA 3 Dec 2026: follows from R1 — no JS-value read path) |
 | R9 | Contrast sampling: hide cue text, shoot the bare frame, sample pixels under each line in-page (canvas `getImageData`) | Screenshot the bare frame and sample pixel colours under text | NOT AVAILABLE (QA 3 Dec 2026: no in-page pixel sampling in the Muse browser) |
-| R10 | Contact sheet assembly (ffmpeg `scale` + `tile` over `NN.png`) | Assemble the frames into one sheet, or present them side by side another way | AVAILABLE — sheet built by the builder from Node-captured frames with ffmpeg on this VM; Jarvis read individual frames, not the assembled sheet |
+| R10 | Contact sheet assembly (ffmpeg `scale` + `tile` over `NN.png`) | Assemble the frames into one sheet, or present them side by side another way | AVAILABLE — sheet built by the builder from Node-captured frames with ffmpeg on this VM; The coding agent read individual frames, not the assembled sheet |
 
 ## What the Muse lane is for
 
@@ -56,7 +56,7 @@ can be proven row by row instead of asserted wholesale.
 - It is not a pass/fail gate on its own: a Muse-lane pass without the Node
   lane is a feel-check, not a verification.
 
-## QA procedure (for Jarvis)
+## QA procedure (for a coding agent)
 
 1. Open the staged demo in the Muse browser at 1440×900 and 390×844.
 2. For each row R1–R10, attempt the read and record PASS (with the value

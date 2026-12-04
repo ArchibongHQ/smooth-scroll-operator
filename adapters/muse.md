@@ -30,12 +30,12 @@ package.json dependency).
   from the repo root.
 - Muse-browser `/qa` lane: screenshots and reading by eye in Muse's own
   browser. Its capability table is `docs/muse-browser-lane.md` — status
-  UNPROVEN at build time; Jarvis proves it at QA, row by row. Never claim
+  UNPROVEN at build time; a coding agent proves it at QA, row by row. Never claim
   "shoot passed" from the Muse lane alone.
 
 ## Status
 
 Install path follows the established Muse custom-skills pattern. Live
 wiring (copying the skill into `~/workspace/custom-skills/` and loading it)
-is for Jarvis after QA, not part of this build — the build ships the
+is for a coding agent after QA, not part of this build — the build ships the
 files, it does not wire them.
