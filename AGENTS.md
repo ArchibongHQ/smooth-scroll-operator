@@ -15,21 +15,24 @@ Smooth-Scroll-specific rules.
   `~/workspace/scratch/smooth-scroll-operator/build/smooth-scroll-operator/`
   (60 files, 12,155 lines, zero binaries). `~/workspace/smooth-scroll-operator/`
   holds only a copy of `adapters/claude-code.md` — it is not the repo root.
-- [VERIFY] Live GitHub state: a snapshot-sync file records a push to
-  `ArchibongHQ/smooth-scroll-operator` `main` at `796c92e8`, but `gh` is not
-  logged in on this VM, so the live repo was not verified here. Confirm the
-  repo exists and what is on `main` before pushing.
-- Next push must include `AGENTS.md` (this file) in the push `--paths-file`:
-  it is not yet in the sync record, and the record is append-only history —
-  it gains its entry when that push succeeds. Do not back-edit an old entry
-  to claim it shipped earlier.
-- From-scratch engine rewrite APPROVED 3 Dec 2026 ~19:36 WAT, PAUSED 3 Dec
-  ~22:47 WAT on Peter's "Pause": the JS builder stopped ~4 min in, before
-  writing any file. `~/workspace/scratch/smooth-scroll-operator/rewrite/js/`,
-  `rewrite/css/`, `rewrite/verify/` are still empty. Gstack session
-  `801-1796323062-34ebde9e` is left open for resume.
-  Resume by following `~/workspace/scratch/smooth-scroll-operator/rewrite/REWRITE-PLAN.md` — do not restart the rewrite
-  any other way.
+- [VERIFY] Live GitHub state verified via the GitHub CLI before this push:
+  `main` head was `ab4f07e1` (de-Jarvis scrub, 4 Dec 2026). The push record
+  is append-only history — each push gains its entry in
+  `build/smooth-scroll-operator.muse-github-snapshot-sync.json` when it
+  succeeds. Do not back-edit an old entry to claim a file shipped earlier.
+- From-scratch engine rewrite COMPLETE 4 Dec 2026, pushed as `82970797`
+  (engine JS/CSS + LICENSE + README). JS 1,193 lines, CSS 462 lines,
+  clean-room from the behaviour spec and the 61-test contract. Two fix
+  rounds before the gate went green: the pin fix (stage styled by attribute
+  selector, not class only) and the copy-anchor fix (`.sc-copy`
+  bottom-anchored so body text stays over the scrim's dense region).
+  Final gates on the pushed tree: engine 61/61, CLI 16/16, skill 103/103,
+  worldflight-assert 24/24, `sso doctor` exit 0; shoots `--strict` clean on
+  mobile 390×844 (Chapter Four 14.05:1), desktop 1440×900 (worst 15.7),
+  reduced-motion (worst 15.58). LICENSE re-issued under Peter Archibong.
+  Gstack session `801-1796323062-34ebde9e` — close is the coordinator's
+  step, after `/review`.
+  Plan: `~/workspace/scratch/smooth-scroll-operator/rewrite/REWRITE-PLAN.md`.
 
 ## Standing rules (Peter's instructions — not negotiable)
 - **From-scratch rebuilds, always.** Any REA / reverse-engineer-and-rebuild
@@ -45,11 +48,9 @@ Smooth-Scroll-specific rules.
   `demo/index.html`, `docs/`.
 - **De-attribution.** No original author's name or origin project's name in
   the deliverable's prose, headers, manifests, or demo; author it as Peter
-  Archibong's own build, modified and improved with his personal touch. ONE
-  exception, by law: the LICENSE file keeps the original MIT copyright notice
-  because the MIT license requires it — until the from-scratch rewrite lands,
-  after which LICENSE is re-issued under Peter Archibong. Disclose the
-  exception plainly when it applies; it is a legal requirement, not a credit.
+  Archibong's own build, modified and improved with his personal touch. The
+  from-scratch rewrite landed 4 Dec 2026, so the LICENSE is re-issued under
+  Peter Archibong and no exception remains.
 - **Deliberately kept (machinery, not attribution):** the runtime global
   `window.ScrollCraft`, `data-sc-*` attributes, `--sc-*` tokens,
   `SCROLLCRAFT_*` env/config names, `.scrollcraft.json`, search keywords that
