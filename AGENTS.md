@@ -34,7 +34,7 @@ Smooth-Scroll-specific rules.
   step, after `/review`.
   Plan: `~/workspace/scratch/smooth-scroll-operator/rewrite/REWRITE-PLAN.md`.
 
-## Standing rules (Peter's instructions — not negotiable)
+## Standing rules (the owner's instructions — not negotiable)
 - **From-scratch rebuilds, always.** Any REA / reverse-engineer-and-rebuild
   task is rebuilt from scratch — never a port. Clean-room: the builder writes
   from the behaviour spec and the tests only, and must NOT open the source
@@ -47,8 +47,8 @@ Smooth-Scroll-specific rules.
   contract), `references/devices.md`, `references/worldflight.md`, `SKILL.md`,
   `demo/index.html`, `docs/`.
 - **De-attribution.** No original author's name or origin project's name in
-  the deliverable's prose, headers, manifests, or demo; author it as Peter
-  Archibong's own build, modified and improved with his personal touch. The
+  the deliverable's prose, headers, manifests, or demo; author it as the
+  owner's own build, modified and improved with his personal touch. The
   from-scratch rewrite landed 4 Dec 2026, so the LICENSE is re-issued under
   Peter Archibong and no exception remains.
 - **Deliberately kept (machinery, not attribution):** the runtime global
@@ -154,4 +154,4 @@ node --check engine/smooth-scroll.js     # syntax check (also for bin/sso.mjs)
 - Rename `window.ScrollCraft`, `data-sc-*`, or `--sc-*`; invent
   `window.__sc`; hand-edit the plugin mirror; run flagged install scripts.
 - Store generated demo media in the repo, or spend money on assets without
-  Peter's approval.
+  the owner's approval.
