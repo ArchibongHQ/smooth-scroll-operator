@@ -177,7 +177,7 @@ add("optional", "media (v1 route)", true,
   "");
 add("optional", "kie.ai generation", false,
   "not configured in v1 (see `sso generate`)",
-  "Paid generation needs Peter's explicit approval, a key via the secure flow, and a re-run of doctor --probe.");
+  "Paid generation needs the owner's explicit approval, a key via the secure flow, and a re-run of doctor --probe.");
 
 // ----------------------------------------------------------- workspace ----
 let ws = null;
@@ -213,6 +213,6 @@ console.log(softFails.length
 // --probe is accepted but inert in v1: it REFUSES plainly (exit 2) and
 // attempts no network call and no balance read. (PORT-SPEC §2/§6, M5.)
 if (process.argv.includes("--probe")) {
-  console.log("Asset generation via kie.ai is not configured in Smooth-Scroll Operator v1. The v1 demo uses Muse-generated images/video. To enable paid generation later, this needs Peter's explicit approval, a key via the secure flow, and a re-run of doctor --probe.");
+  console.log("Asset generation via kie.ai is not configured in Smooth-Scroll Operator v1. The v1 demo uses Muse-generated images/video. To enable paid generation later, this needs the owner's explicit approval, a key via the secure flow, and a re-run of doctor --probe.");
   process.exit(2);
 }
