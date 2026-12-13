@@ -8,7 +8,7 @@
  * This file is a REFUSAL, not a generator. Asset generation via kie.ai is
  * NOT configured in Smooth-Scroll Operator v1. The v1 demo uses
  * Muse-generated images/video. To enable paid generation later, this needs
- * Peter's explicit approval, a key via the secure flow, and a re-run of
+ * the owner's explicit approval, a key via the secure flow, and a re-run of
  * doctor --probe. Porting the earlier kie.mjs is a separate, separately
  * approved change — it must not be smuggled in as part of v1.
  * (PORT-SPEC §6; REVIEW M5.)
@@ -25,5 +25,5 @@
  * Exit code 2 (usage/config — not configured), per PORT-SPEC §10.
  */
 
-console.log("Asset generation via kie.ai is not configured in Smooth-Scroll Operator v1. The v1 demo uses Muse-generated images/video. To enable paid generation later, this needs Peter's explicit approval, a key via the secure flow, and a re-run of doctor --probe.");
+console.log("Asset generation via kie.ai is not configured in Smooth-Scroll Operator v1. The v1 demo uses Muse-generated images/video. To enable paid generation later, this needs the owner's explicit approval, a key via the secure flow, and a re-run of doctor --probe.");
 process.exit(2);
