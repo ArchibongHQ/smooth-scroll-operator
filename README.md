@@ -1,8 +1,6 @@
 # Smooth-Scroll Operator
 
-Agent skill and zero-dependency engine that builds scroll-driven cinematic
-landing pages, verified by screenshotting desktop, mobile and reduced-motion
-states. Works with Claude, Codex or any coding agent.
+**Smooth-Scroll Operator is an agent skill and JavaScript engine to help developers building landing pages create scroll-driven pages that still work on phones and for people who prefer reduced motion with screenshot checks of desktop, mobile and reduced-motion states before delivery.**
 
 **Status:** active · v0.1.0 · Node ≥ 18 · MIT
 
