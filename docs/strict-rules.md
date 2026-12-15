@@ -1,4 +1,4 @@
-# Strict Rules — `sso shoot --strict` / `sso verify --strict`
+# Strict Rules: `sso shoot --strict` / `sso verify --strict`
 
 Decided per REVIEW N8 / decision D5. The rule lives in code in
 `scripts/shoot.mjs` (`isLargeText()` + the THIN handling after the contrast
@@ -7,7 +7,7 @@ findings); this file is the human-readable copy.
 ## Contrast thresholds (unchanged from the earlier version)
 
 - `< 3:1` = FAIL.
-- `3:1–4.5:1` = THIN.
+- `3:1-4.5:1` = THIN.
 - All clear at `4.5:1` at their worst frame = pass.
 - Only cues at opacity ≥ 0.85 are graded; each line is graded at its worst
   frame across the run. (Known earlier limitations, carried over: cues are
@@ -15,9 +15,9 @@ findings); this file is the human-readable copy.
   under 0.85 opacity are never graded; acts with no `[data-sc-cue]` are not
   graded at all.)
 
-## The THIN rule (N8 — the decision this file records)
+## The THIN rule (N8, the decision this file records)
 
-**THIN (3–4.5:1) is a WARNING except on body-size text, where it FAILS.**
+**THIN (3-4.5:1) is a WARNING except on body-size text, where it FAILS.**
 
 - **Large display type** may stay THIN: a THIN row on large text is printed
   as a warning and does NOT fail `--strict`.

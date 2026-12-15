@@ -29,13 +29,13 @@ map, a feeling curve with one engineered peak, a scroll score, one signature
 move, generated assets, one real HTML page on a token-driven design floor, and
 a strip of screenshots proving it holds up at every scroll position.
 
-## How this operator is set up — and which host you are on
+## How this operator is set up: and which host you are on
 
-Smooth-Scroll Operator is Peter Archibong's own build — harness-agnostic, MIT licensed. The method is the same; the host is
+Smooth-Scroll Operator is Peter Archibong's own build, harness-agnostic, MIT licensed. The method is the same; the host is
 not. Muse is the primary / first-class host, but the core below works on
 Claude Code, Codex, OpenCode, Muse, or any harness that can read files,
 run commands, and inspect a browser. Host-specific setup lives in
-`adapters/` — the core procedure in this file names no host-only tool.
+`adapters/`: the core procedure in this file names no host-only tool.
 Read this before assuming any older sentence about tooling still holds:
 
 - **The Claude Code plugin is one adapter, not the whole thing.**
