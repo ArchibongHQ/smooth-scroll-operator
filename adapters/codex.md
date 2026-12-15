@@ -2,7 +2,7 @@
 
 Codex reads skills in the open Agent Skills format: a folder with a
 `SKILL.md` (frontmatter `name` + `description`). This repo's skill is
-already in that format — no conversion needed.
+already in that format, no conversion needed.
 
 ## Install
 
@@ -25,7 +25,7 @@ Keep the folder name and the frontmatter `name` identical:
 
 Invoke it explicitly with `$smooth-scroll-operator`, or let Codex pick it
 when a request matches the skill description. Repository guidance in
-`AGENTS.md` is separate from skills — do not paste the skill into
+`AGENTS.md` is separate from skills, do not paste the skill into
 `AGENTS.md`.
 
 ## Verify on Codex
@@ -36,7 +36,7 @@ when a request matches the skill description. Repository guidance in
 - Host-browser `/qa` lane: screenshots and reading by eye in whatever
   browser the host can drive; reported per lane, never as the only gate.
 
-## Status — NOT VERIFIED (live install)
+## Status: NOT VERIFIED (live install)
 
 The install paths (`.agents/skills/`, `~/.agents/skills/`, `$`
 invocation) were verified against vendor documentation (3 Dec 2026).

@@ -1,6 +1,6 @@
 # Demo brief: Smooth-Scroll Operator (v1 demo)
 
-`Self-authored under explicit creative delegation` — Approach B demo, approved
+`Self-authored under explicit creative delegation`, Approach B demo, approved
 3 Dec 2026. The demo shows what the operator does, using the operator on
 itself. Its visitor is a builder deciding whether to trust the tool.
 
@@ -116,7 +116,7 @@ where the gate starts biting. The demo's row, for appending after delivery:
 
 | Build | Grammar | Nav treatment | Hero device | Act-sequence shape | Close pattern | Signature move | World | Port |
 |---|---|---|---|---|---|---|---|---|
-| `sso-demo` | Chaptered editorial | Folio in the margin, chapter number + title, updating | Title page, type on the ground, no media above the fold | `flow > scrub > pin > scrub > pan > pin`, 6 acts, 12.15vh | Colophon plate, CTA as a line of running text, hold cue | Journey trace rail with stamped chapter markers | Low-key cinematic | — |
+| `sso-demo` | Chaptered editorial | Folio in the margin, chapter number + title, updating | Title page, type on the ground, no media above the fold | `flow > scrub > pin > scrub > pan > pin`, 6 acts, 12.15vh | Colophon plate, CTA as a line of running text, hold cue | Journey trace rail with stamped chapter markers | Low-key cinematic | - |
 
 Act count and total length (6 acts, 12.15vh) deliberately avoid the 6-to-7 acts
 at 13.6-13.8vh band that all four prior builds in this series hit.
@@ -156,7 +156,7 @@ check that the still's `--sc-p` motion actually moves.
 
 | Act | Kind | Span | Peak? | Notes |
 |---|---|---|---|---|
-| 1 Title page | flow | — | no | No media above the fold (chaptered hero) |
+| 1 Title page | flow | - | no | No media above the fold (chaptered hero) |
 | 2 The trap | scrub (still) | 2.6vh | no | Dwell 0.35, greet cue, kinetic h1 |
 | 3 The turn | pin + reveal | 2.4vh | no | Quieter act before the peak |
 | 4 The mechanism | scrub (macro, still) + count | 3.2vh | YES, largest | Dwell 0.4, count 0 to 9 |

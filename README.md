@@ -12,7 +12,7 @@ text on top, and each section behaves differently enough that the visitor
 keeps going to find out what the next one does. No video team, no custom
 engine per project, no paid asset generation in v1.
 
-**Try it** — no account or API key needed:
+**Try it**: no account or API key needed:
 
 ```bash
 git clone https://github.com/ArchibongHQ/smooth-scroll-operator.git
@@ -46,7 +46,7 @@ in v1 even if a paid key is present in the environment.
 
 - **Plans the page before building it.** Interview brief, page grammar,
   customer-journey map, a feeling curve with one engineered peak, a scroll
-  score, and one signature move — written down before any HTML exists.
+  score, and one signature move, written down before any HTML exists.
 - **Ships a real engine, not a prompt.** `engine/smooth-scroll.js` +
   `smooth-scroll.css`: acts publish progress `p` 0..1 as `--sc-p`, clips
   scrub on a second value, parallax is `rate * (p - 0.5) * 100` px. Vanilla
@@ -71,13 +71,13 @@ cannot measure.
 **Who it is for:** brands and builders who want a landing page that feels
 like an experience rather than a document, and who work with a coding agent.
 **Who should use something else:** anyone who needs a conventional content
-site, a CMS, or scroll effects inside an existing app shell — a general
+site, a CMS, or scroll effects inside an existing app shell, a general
 animation library will serve you better and faster.
 
 ## Why I Built It
 
-**Problem.** Scroll-driven landing pages — where scrolling scrubs film,
-moves sections and drives the story — usually need a video team, a custom
+**Problem.** Scroll-driven landing pages, where scrolling scrubs film,
+moves sections and drives the story, usually need a video team, a custom
 engine, or both. Agent-built attempts tend to converge on the same template:
 same hero, same reveals, same close. And "looks fine" is not verification:
 contrast, cue opacity and dead scroll fail silently at scroll positions
@@ -179,12 +179,12 @@ node bin/sso.mjs workspace --ensure  # resolve workspace, seed fingerprint regis
 Expected: `doctor` reports each check by name and exits 0 when the required
 ones pass; `workspace --ensure` prints which resolution source won (see
 [Configuration](#configuration-privacy-and-safety)). `sso` is not on your
-PATH from a clone — run the dispatcher as `node bin/sso.mjs …`, or link
+PATH from a clone, run the dispatcher as `node bin/sso.mjs …`, or link
 `bin/sso.mjs` as `sso` yourself.
 
 **First failure you are likely to hit:** `doctor` flags ffmpeg or Chrome.
 Use a full ffmpeg build (not a stripped one) and installed Chrome (not
-bundled Chromium) — both failures are silent in the page and loud in
+bundled Chromium): both failures are silent in the page and loud in
 `doctor`, which is the point of running it first.
 
 ## Standard Procedure
@@ -216,7 +216,7 @@ node bin/sso.mjs worldflight-assert --url http://localhost:4500/worldflight/
 ```
 
 4. Read the contact sheet, run the feel check cold, and report what was
-   verified and what was not — per lane, never blended.
+   verified and what was not, per lane, never blended.
 
 **The `--strict` THIN rule:** contrast below 3:1 fails; 3:1 to 4.5:1 is
 THIN. Under `--strict`, THIN is a warning except on body-size text, where it
@@ -241,7 +241,7 @@ down so no build agent decides it at build time.
 ## Works With
 
 The core is harness-neutral: any agent that can read files, run commands and
-inspect a browser can use it. Install per host — full notes in
+inspect a browser can use it. Install per host, full notes in
 [`adapters/`](adapters/):
 
 | Host | Install | Verify |
@@ -253,7 +253,7 @@ inspect a browser can use it. Install per host — full notes in
 | **Any harness** | Leave the repo in the workspace and ask it to read `SKILL.md`. See `adapters/any-harness.md`. | `sso verify` + whatever browser the host can drive |
 
 Compatibility is stated as designed and documented per adapter; a live
-marketplace-plugin install is not verified in this repo's records — verify
+marketplace-plugin install is not verified in this repo's records, verify
 on a machine with that host before relying on it.
 
 ## Configuration, Privacy and Safety
@@ -266,7 +266,7 @@ name wins when both are set, and the output says which source won. Full
 rules: [`docs/workspace-precedence.md`](docs/workspace-precedence.md).
 
 **Encoding:** `sso encode` reads `SSO_FFMPEG` / `SSO_CRF`; desktop 1080p
-`-g 8` CRF 20, mobile 720p `-g 4` CRF 24. No portrait mode — a documented
+`-g 8` CRF 20, mobile 720p `-g 4` CRF 24. No portrait mode, a documented
 gap.
 
 **Secrets:** none required, none read for generation. `doctor` does not look
@@ -283,7 +283,7 @@ list cannot be cleared by a green run. Exit codes: 0 clean; 1 required-check
 or strict finding; 2 usage or not-configured.
 
 <details>
-<summary>NOT VERIFIED list — stays in every build report</summary>
+<summary>NOT VERIFIED list, stays in every build report</summary>
 
 - **A real phone.** Headless Chrome cannot reproduce a phone's video
   decoder, autoplay policy, Low Power Mode or touch scrolling.
@@ -301,18 +301,18 @@ or strict finding; 2 usage or not-configured.
 
 ## Use Cases
 
-**Product launches** — the scroll carries the product; the call to action is
+**Product launches**: the scroll carries the product; the call to action is
 the end of the film, not a button bolted on. **Service and advisory brands**
-— authority built by the page doing the work. **Communities and membership**
-— proof before the ask. **Hospitality, travel and places** — landscape
+authority built by the page doing the work. **Communities and membership**
+proof before the ask. **Hospitality, travel and places**: landscape
 becomes window, planner becomes correspondence. **Configurators and
-catalogues** — modelled product, object index, sourced specs. **Invitations
-and events** — audio and guest list inside the invitation itself.
-**Editorial storytelling** — chaptered, one feeling curve, one peak.
-**Food and drink** — flavour and ritual as material, not decoration.
-**Portfolios** — work that feels like an experience, not a document.
-**Continuous worlds** — one unbroken world instead of sections (worldflight
-mode). **Typographic posters** — type as imagery, no footage, still film.
+catalogues**, modelled product, object index, sourced specs. **Invitations
+and events**, audio and guest list inside the invitation itself.
+**Editorial storytelling**: chaptered, one feeling curve, one peak.
+**Food and drink**: flavour and ritual as material, not decoration.
+**Portfolios**: work that feels like an experience, not a document.
+**Continuous worlds**: one unbroken world instead of sections (worldflight
+mode). **Typographic posters**: type as imagery, no footage, still film.
 
 ## Repository Map
 
@@ -328,7 +328,7 @@ templates/    FINGERPRINTS.md (empty seed registry)
 demo/         BRIEF.md, index.html (six chapters), ASSETS.md
 docs/         workspace-precedence, strict-rules, host-browser lane
 adapters/     muse, claude-code, codex, opencode, any-harness
-plugins/      generated Claude Code plugin mirror — never hand-edit
+plugins/ generated Claude Code plugin mirror, never hand-edit
 ```
 
 The root `SKILL.md` is canonical; the plugin copy is a generated byte
@@ -348,7 +348,7 @@ Zero dependencies: there is nothing to install. Test suites for the engine,
 CLI and skill live with the build records, not in this tree; the in-repo
 gates are `doctor`, `verify` (including `--strict`) and
 `worldflight-assert` on worldflight pages. A change that breaks an example
-command in this README is a defect — run the commands you touch.
+command in this README is a defect, run the commands you touch.
 
 ## Status and Roadmap
 
@@ -356,7 +356,7 @@ command in this README is a defect — run the commands you touch.
 |---|---|
 | Version | v0.1.0 |
 | State | Active |
-| Latest release | [v0.1.0](https://github.com/ArchibongHQ/smooth-scroll-operator/releases/latest) — `smooth-scroll-operator-v0.1.0.zip`, unzip and install per `adapters/` |
+| Latest release | [v0.1.0](https://github.com/ArchibongHQ/smooth-scroll-operator/releases/latest): `smooth-scroll-operator-v0.1.0.zip`, unzip and install per `adapters/` |
 | Platforms | Node ≥ 18; Chrome for the verify lane; ffmpeg for encoding |
 | Agents | Claude, Codex or any coding agent (per-adapter notes in `adapters/`) |
 
@@ -374,7 +374,7 @@ name by coincidence; nothing else is shared.
 
 ## Contributing
 
-Bug reports, feature proposals and pull requests are welcome — see
+Bug reports, feature proposals and pull requests are welcome, see
 [`CONTRIBUTING.md`](CONTRIBUTING.md). Security reports: [`SECURITY.md`](SECURITY.md).
 Conduct: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Keep changes small,
 run the commands your change touches, and never weaken a verification gate
@@ -386,6 +386,6 @@ MIT. You may use, copy, modify and distribute this software, including
 commercially, provided the copyright and permission notices are kept. See
 [`LICENSE`](LICENSE).
 
-Maintained by Peter Archibong (ArchibongHQ) — https://github.com/ArchibongHQ
+Maintained by Peter Archibong (ArchibongHQ): https://github.com/ArchibongHQ
 
 If this saved you time, a star helps others find it.

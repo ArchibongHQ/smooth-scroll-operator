@@ -15,12 +15,12 @@ the earlier version did.
 
 The manifests:
 
-- `.claude-plugin/marketplace.json` — marketplace entry, `source:
+- `.claude-plugin/marketplace.json`: marketplace entry, `source:
   ./plugins/smooth-scroll-operator`, version 0.1.0.
-- `plugins/smooth-scroll-operator/.claude-plugin/plugin.json` — plugin
+- `plugins/smooth-scroll-operator/.claude-plugin/plugin.json`: plugin
   entry, MIT, homepage + repository pointing at
   `ArchibongHQ/smooth-scroll-operator`.
-- `plugins/smooth-scroll-operator/skills/smooth-scroll-operator/` — the
+- `plugins/smooth-scroll-operator/skills/smooth-scroll-operator/`: the
   skill mirrored in full (`SKILL.md`, `skill.yaml`, `references/`,
   `templates/`). The repo-root copy is canonical; the plugin copy is
   generated from it at build time and must be regenerated, not hand-edited,
@@ -42,7 +42,7 @@ cp -r SKILL.md references/ templates/ \
 - Host-browser `/qa` lane: screenshots and reading by eye in whatever
   browser the host can drive; reported per lane, never as the only gate.
 
-## Status — NOT VERIFIED (plugin install)
+## Status: NOT VERIFIED (plugin install)
 
 The manifests are valid JSON and the skill mirror is a byte copy of the
 canonical skill (verified at build time). The marketplace/plugin install
