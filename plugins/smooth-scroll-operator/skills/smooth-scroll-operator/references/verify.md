@@ -53,7 +53,7 @@ There are two verification lanes, and they are not interchangeable.
   rather than uniformly down the document, so findings do not appear and vanish
   with unrelated edits.
 - **The host-browser lane** is the `/qa` pass: screenshots and reading by eye
-  in whatever browser the host can drive (on Muse: the Muse browser — see
+  in whatever browser the host can drive (on Muse: the Muse browser, see
   `docs/muse-browser-lane.md` for its capability table). It has no
   established read path for a video's `currentTime` mid-scrub, a cue's
   computed opacity, a rail's `scrollWidth`, or composited contrast. Applied

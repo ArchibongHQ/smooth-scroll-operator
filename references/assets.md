@@ -55,7 +55,7 @@ it finds is full.
 On Muse in this account's country or region, video generation is not
 available (verified 3 Dec 2026: the video call fails with a regional 403;
 retrying does not help). Do not retry it, schedule a retry, or route around
-it through another tool. On another host, a clip generator may exist — the
+it through another tool. On another host, a clip generator may exist, the
 brief must still say honestly whether a clip exists for this build, and a
 scrub act with no clip is still-driven either way. The honest v1
 consequences:
